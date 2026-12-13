@@ -18,23 +18,14 @@ const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_SECRET_KEY
 );
-const DATA_DIR = path.join(__dirname, "data");
-const DATA_FILE = path.join(DATA_DIR, "responses.json");
 
 if (!process.env.SESSION_SECRET ||
     !process.env.ADMIN_PASSWORD_HASH ||
     !process.env.ADMIN_USERNAME ||
     process.env.ADMIN_PASSWORD_HASH === "CHANGE_ME") {
-  throw new Error("Admin security configuration is missing.");
+  throw new Error("Admin security configuration is missing");
 }
 
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-}
-
-if (!fs.existsSync(DATA_FILE)) {
-  fs.writeFileSync(DATA_FILE, "[]", "utf8");
-}
 
 if (process.env.NODE_ENV === "production") {
   app.set("trust proxy", 1);
@@ -85,16 +76,6 @@ function requireAdmin(req, res, next) {
   }
 
   next();
-}
-
-function readResponses() {
-  const data = JSON.parse(fs.readFileSync(DATA_FILE, "utf8"));
-
-  if (!Array.isArray(data)) {
-    throw new Error("Invalid response data.");
-  }
-
-  return data;
 }
 
 const allowedAnswers = {
