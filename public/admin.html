@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survey Admin Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .admin-container {
+      max-width: 650px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 3px 15px #00000012;
+    }
+
+    h1 { color: #176b4d; }
+
+    input, button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      box-sizing: border-box;
+      border-radius: 7px;
+      font-size: 16px;
+    }
+
+    input { border: 1px solid #ccc; }
+
+    button {
+      background: #176b4d;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    #message { margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <main class="admin-container">
+    <h1>Survey Admin</h1>
+    <p>Artificial Intelligence in Medical Education</p>
+
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input id="username" type="text"
+             value="admin" required autocomplete="username">
+
+      <label for="password">Password</label>
+      <input id="password" type="password"
+             required autocomplete="current-password">
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p id="message" role="status"></p>
+  </main>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

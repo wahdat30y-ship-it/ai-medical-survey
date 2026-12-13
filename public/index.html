@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A research survey about artificial intelligence in medical education in Jalalabad, Afghanistan.">
+  <title>AI in Medical Education - Research Survey</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+
+    <header class="header">
+      <div class="icon">AI</div>
+      <h1>AI in Medical Education</h1>
+      <p class="subtitle">Research Survey Among Medical Students in Jalalabad, Afghanistan</p>
+    </header>
+
+    <section class="info-card">
+      <h2>About This Study</h2>
+      <p>
+        This study aims to understand medical students' knowledge,
+        attitudes, and practices regarding the use of Artificial
+        Intelligence (AI) in medical education.
+      </p>
+      <p>
+        Your participation is voluntary. Please do not include
+        your name, phone number, or other identifying information.
+      </p>
+      <p class="duration">Estimated completion time: 3–5 minutes</p>
+    </section>
+
+    <section class="consent-card">
+      <h2>Informed Consent</h2>
+      <p>
+        I understand the purpose of this research. I understand that
+        participation is voluntary and that I may stop at any time.
+      </p>
+
+      <label class="consent-option">
+        <input type="checkbox" id="consent">
+        I agree to participate in this study.
+      </label>
+
+      <button id="startBtn" disabled>Start Survey</button>
+    </section>
+
+    <footer>
+      <p>Academic Research | Jalalabad, Afghanistan</p>
+    </footer>
+
+<section id="surveySection" class="info-card" hidden>
+  <h2>Research Questionnaire</h2>
+
+  <p>
+    Please answer all questions honestly.
+    Do not provide your name or contact information.
+  </p>
+
+  <form id="surveyForm">
+    <div id="questionsContainer"></div>
+
+    <button type="submit">Submit Survey</button>
+  </form>
+</section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

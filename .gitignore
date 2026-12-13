@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+
+admin-cookie.txt
+node_modules/
+
+data/*.json
+
+*.backup
+*.backup*
+*.before-*
+*.log
+
+.DS_Store

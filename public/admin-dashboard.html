@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Survey Admin Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f3f6f8;
+      font-family: Arial, sans-serif;
+      color: #263238;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 35px auto;
+    }
+
+    header, .card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px #0000000c;
+    }
+
+    h1 { color: #176b4d; }
+
+    .count {
+      font-size: 42px;
+      font-weight: bold;
+      color: #176b4d;
+    }
+
+    button {
+      padding: 12px 18px;
+      background: #176b4d;
+      color: white;
+      border: 0;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    #error { color: #b42318; }
+
+    @media (max-width: 500px) {
+      body { padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Admin Dashboard</h1>
+      <p>AI in Medical Education Survey</p>
+      <button id="logoutBtn">Logout</button>
+    </header>
+
+    <section class="card">
+      <h2>Total Responses</h2>
+      <div class="count" id="totalCount">Loading...</div>
+      <p>Number of submitted survey responses.</p>
+    </section>
+
+    <section class="card">
+      <h2>Survey Status</h2>
+      <p id="status">Checking authentication...</p>
+      <p id="error"></p>
+    </section>
+  </main>
+
+    <section class="card">
+
+<button id="exportBtn" type="button">
+  Download CSV (Excel)
+</button>
+
+      <h2>Survey Responses</h2>
+      <p id="responseMessage">Loading responses...</p>
+
+      <div style="overflow-x:auto;">
+        <table id="responsesTable"
+          style="width:100%; border-collapse:collapse; min-width:900px;">
+          <thead>
+            <tr id="tableHeaders"></tr>
+          </thead>
+          <tbody id="responsesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+<section class="card">
+  <h2>Survey Statistics</h2>
+  <p>Response distribution for each question.</p>
+  <div id="statisticsContainer">
+    Loading statistics...
+  </div>
+</section>
+
+<section class="card">
+  <h2>Survey Charts</h2>
+
+  <div style="margin-bottom:30px;">
+    <h3>Age Distribution</h3>
+    <canvas id="ageChart"></canvas>
+  </div>
+
+  <div style="margin-bottom:30px;">
+    <h3>Gender Distribution</h3>
+    <canvas id="genderChart"></canvas>
+  </div>
+
+  <div style="margin-bottom:30px;">
+    <h3>Academic / Professional Level</h3>
+    <canvas id="levelChart"></canvas>
+  </div>
+
+  <div style="margin-bottom:30px;">
+    <h3>AI Usage Frequency</h3>
+    <canvas id="frequencyChart"></canvas>
+  </div>
+
+  <div style="margin-bottom:30px;">
+    <h3>Main Purpose of AI Use</h3>
+    <canvas id="purposeChart"></canvas>
+  </div>
+
+  <div style="margin-bottom:30px;">
+    <h3>Perceived Helpfulness</h3>
+    <canvas id="helpfulnessChart"></canvas>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script src="/admin-dashboard.js"></script>
+</body>
+</html>
